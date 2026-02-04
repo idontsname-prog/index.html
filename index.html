@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HT Fashion House - Thời Trang Cao Cấp & Đặc Sắc</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Thiết lập chung */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1
+            color: #222;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        a {
+            text-decoration: none;
+            color: #222;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: #b3b3b3;
+        }
+
+        /* 2. Header & Navigation */
+        header {
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-icons a {
+            font-size: 1.2em;
+            margin-left: 20px;
+            /* Dùng icon font hoặc SVG cho thực tế */
+        }
+
+        /* 3. Hero Section (Sử dụng Flexbox) */
+        #hero {
+            height: 80vh; /* Chiều cao chiếm 80% màn hình */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://theme.hstatic.net/1000333436/1001213866/14/slideshow_4_master.jpg?v=690') no-repeat center center/cover;
+            color: white;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        #hero::before { /* Lớp phủ mờ (overlay) */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        #hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        #hero h1 {
+            font-size: 4em;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+        }
+        .btn-shop {
+            display: inline-block;
+            background: white;
+            color: #222;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 30px;
+            border: none;
+            transition: background 0.3s;
+        }
+        .btn-shop:hover {
+            background: #e0e0e0;
+        }
+
+        /* 4. Product Grid (Sử dụng CSS Grid) */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5em;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .product-card {
+            background: white;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .product-info {
+            padding: 20px 10px;
+        }
+        .product-info h3 {
+            font-size: 1.2em;
+            font-weight: 400;
+            margin: 5px 0;
+        }
+        .product-info p {
+            font-weight: 600;
+            color: #a0a0a0;
+            margin-top: 5px;
+        }
+        
+        /* 5. Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+        .footer-col {
+            width: 20%;
+            min-width: 150px;
+            margin-bottom: 20px;
+        }
+        .footer-col h4 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        .footer-col ul li a {
+            color: #ccc;
+        }
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        /* 6. Media Queries (Responsive Design) */
+        @media (max-width: 768px) {
+            .nav-links li {
+                margin-left: 15px;
+            }
+            #hero h1 {
+                font-size: 2.5em;
+                letter-spacing: 5px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .footer-col {
+                width: 45%;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-bar {
+                flex-direction: column;
+            }
+            .nav-links, .nav-icons {
+                margin-top: 10px;
+            }
+            .nav-links ul {
+                justify-content: center;
+            }
+            .footer-col {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="nav-bar">
+                <a href="#" class="logo">HT Fashion Store</a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="#new-collection">BỘ SƯU TẬP</a></li>
+                        <li><a href="#featured">SẢN PHẨM</a></li>
+                        <li><a href="#lookbook">LOOKBOOK</a></li>
+                        <li><a href="#">VỀ CHÚNG TÔI</a></li>
+                    </ul>
+                </div>
+                <div class="nav-icons">
+                    <a href="#">&#128269;</a> <a href="#">&#128100;</a> <a href="#">&#128722;</a> </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div id="hero-content">
+            <h1>THỜI TRANG TỐI GIẢN - PHONG CÁCH</h1>
+            <p style="font-size: 1.2em;">"Thiết kế Thời Thượng - Dẫn Đầu Xu Hướng."</p>
+            <a href="#new-collection" class="btn-shop">KHÁM PHÁ BỘ SƯU TẬP MỚI</a>
+        </div>
+    </section>
+
+    <section id="new-collection" class="container">
+        <h2 class="section-title">BỘ SƯU TẬP MỚI NHẤT 2026</h2>
+        
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <a href="#">
+                    <img src="https://cdn.hstatic.net/products/1000333436/12__1__d0324380470840ce95d10aca2cd32a63_grande.jpg" alt="Áo Sơ Mi Trắng Tối Giản">
+                    <div class="product-info">
+                        <h3>Áo Sơ Mi Nam Trắng Công Sở </h3>
+                        <p>1.000.000 VNĐ</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="product-card">
+                <a href="#">
+                    <img src="https://product.hstatic.net/1000333436/product/v39_9f784ca4b1104773af2d24ac037051a3_grande.jpg" alt="Vest Thời Thượng"> 
+                    <div class="product-info">
+                        <h3>Áo Vest Đen Vân Cổ Ve Nhọn 1 Hàng Khuy</h3>
+                        <p>5.500.000 VNĐ</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="product-card">
+                <a href="#">
+                    <img src="https://product.hstatic.net/1000333436/product/1_76ca4f311b69484bbb914072e1faf920_grande.jpg" alt="Quần Âu Nam"> 
+                    <div class="product-info">
+                        <h3>Quần Âu Đen Trơn Kiểu Cạp Chun Ẩn</h3>
+                        <p>900.000 VNĐ</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="product-card">
+                <a href="#">
+                    <img src="https://cdn.hstatic.net/products/1000333436/3__1__6f7ee93e1109460db91dda655283e5d7_grande.jpg" alt="Giày Da Nam "> 
+                    <div class="product-info">
+                        <h3>Giày Nam Buộc Dây Đen Trơn</h3>
+                        <p>2.100.000 VNĐ</p>
+                    </div>
+                </a>
+            </div>
+            <div class="product-card">
+                <a href="#">
+                    <img src="https://product.hstatic.net/1000333436/product/tl57sd_f28ad96938a74ea18aad648158c5f8f9_grande.jpg" alt="Thắc Lưng Nam "> 
+                    <div class="product-info">
+                        <h3>Thắt Lưng Golf Đen Họa Tiết Kẻ Trắng</h3>
+                        <p>850.000 VNĐ</p>
+                    </div>
+                </a>
+        </div>
+        <div class="product-card">
+                <a href="#">
+                    <img src="https://cdn.hstatic.net/products/1000333436/00_51c48b3dc2b44bfe97248227bc241c27_grande.jpg" alt="Áo Khoác Nam "> 
+                    <div class="product-info">
+                        <h3>Áo Khoác Da</h3>
+                        <p>1.800.000 VNĐ</p>
+                    </div>
+                </a>
+    </section>
+</div>
+
+    <section id="featured" class="container" style="margin-top: 80px;">
+        <div style="display: flex; gap: 40px; align-items: center; background-color: #f1f1f1; padding: 40px;">
+            <div style="flex: 1;">
+                <img src="https://theme.hstatic.net/1000333436/1001213866/14/hc_img_1_1024x1024.png?v=673" alt="Hình ảnh người mẫu phong cách" style="width: 100%; height: auto; display: block;">
+            </div>
+            <div style="flex: 1; text-align: left;">
+                <h2 style="font-size: 2em; font-weight: 300; letter-spacing: 3px; border-bottom: 2px solid #222; padding-bottom: 10px;">
+                    CHẤT LIỆU & MỤC TIÊU HƯỚNG TỚI CỦA CHÚNG TÔI
+                </h2>
+                <p style="font-size: 1.1em; margin: 20px 0;">
+                    Chúng tôi chọn lọc các chất liệu cao cấp nhất từ Ý và Nhật Bản - Và mục tiêu xây dựng thương hiệu thời trang mang xu hướng phong cách đa dạng từ trẻ trung, năng động đến lịch lãm, đẳng cấp; đáp ứng nhu cầu của khách hàng với thời gian ngắn mà chất lượng, hiệu quả ngày càng được nâng cao.
+                </p>
+                <a href="#" style="font-weight: 600; text-transform: uppercase;">Tìm hiểu về quy trình sản xuất &rarr;</a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>GIỚI THIỆU</h4>
+                    <ul>
+                        <li><a href="#">Câu chuyện thương hiệu</a></li>
+                        <li><a href="#">Hệ thống cửa hàng</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>CHÍNH SÁCH & HỖ TRỢ</h4>
+                    <ul>
+                        <li><a href="#">Hướng dẫn thanh toán</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>THEO DÕI CHÚNG TÔI</h4>
+                    <ul>
+                        <li><a href="#">SĐT: **739464**</a></li>
+                        <li><a href="#">Gmail: tuempro113@gmail.com</a></li>
+                        <li><a herf="#">Facebook: HT Fashion Store</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>ĐĂNG KÝ NHẬN THÔNG TIN MỚI TỪ HT FASHION STORE</h4>
+                    <p style="color: #ccc; font-size: 0.9em;">Nhận ưu đãi độc quyền qua email.</p>
+                    <input type="email" placeholder="Nhập email của bạn" style="padding: 10px; width: 100%; margin-top: 10px; border: none;">
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2025 HT Fashion Store. All Rights Reserved. Designed by Vũ Hoàng Thiện.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
